@@ -432,3 +432,78 @@ D.space=[
 ["Elle regarde au loin.","эль рэгард о луэⁿ","Она смотрит вдаль."]
 ];
 for(const t of LANDSCAPE_TOPICS)D[t.id].forEach(([fr,pron,ru],n)=>{if(!ITEMS.some(i=>i.fr===fr))ITEMS.push({id:t.id+"-"+n,topic:t.id,fr,pron,ru})});
+
+// Visual vocabulary: cells in the locally bundled 4×4 photo sheet.
+for(const [id,topic,fr,pron,ru] of [
+ ["visual-book","context","un livre","эⁿ ливр","книга"],
+ ["visual-rose","poetry","une rose","юн роз","роза"],
+ ["visual-candle","daylight","une bougie","юн бужи","свеча"]
+])ITEMS.push({id,topic,fr,pron,ru});
+const VISUAL_IDS=["landscape-0","landscape-1","landscape-16","landscape-15","landscape-7","daylight-16","daylight-11","landscape-6","space-6","space-8","space-7","space-11","space-3","visual-book","visual-rose","visual-candle"];
+const VISUALS=new Map(VISUAL_IDS.map((id,n)=>[id,n]));
+
+// Thirty sequential lessons; prompts are for independent speaking, not automated pronunciation grading.
+const DAILY=[
+["Я и мой мир",["commonverbs","context","sentences"],"Представься: кто ты, чем занимаешься и что любишь.","Je travaille dans le domaine de la culture. J’aime le cinéma.","Я работаю в сфере культуры. Я люблю кино."],
+["Человек и действие",["commonverbs","sentences"],"Скажи, что ты делаешь сейчас, и что ищешь.","Je travaille sur un projet. Je cherche une idée.","Я работаю над проектом. Я ищу идею."],
+["Моя мысль",["opinion","context"],"Назови своё мнение о фильме или книге.","Je pense que ce film est intéressant.","Я думаю, что этот фильм интересный."],
+["Мне кажется",["opinion","inner"],"Скажи, что тебе кажется важным.","Il me semble que la liberté est importante.","Мне кажется, что свобода важна."],
+["Связать два предложения",["smallwords","links","opinion"],"Соедини две мысли с «но» или «и».","J’aime le théâtre, mais je préfère le cinéma.","Я люблю театр, но предпочитаю кино."],
+["Задать вопрос",["questions","sentences"],"Задай собеседнику один вопрос с est-ce que.","Est-ce que vous aimez le cinéma ?","Вы любите кино?"],
+["Первый разговор",["opinion","questions","conversation"],"Скажи вслух своё мнение и задай встречный вопрос.","Je pense que ce projet est important. Qu’est-ce que vous en pensez ?","Я думаю, что этот проект важен. Что вы об этом думаете?"],
+["Море и горы",["landscape","space"],"Опиши то, что видишь: море, горы, лес или дорогу.","Je regarde la mer. Au loin, je vois les montagnes.","Я смотрю на море. Вдалеке я вижу горы."],
+["День и ночь",["daylight","landscape"],"Опиши свет, погоду и время суток.","Le soleil se lève. La mer est calme.","Солнце восходит. Море спокойно."],
+["Где происходит действие",["space","landscape"],"Скажи, где находится дом или где происходит сцена.","La maison est près de la mer.","Дом находится рядом с морем."],
+["Образы без перевода",["landscape","daylight","space","poetry"],"Посмотри вокруг и назови по-французски три видимых предмета.","Une fenêtre, une porte, un livre.","Окно, дверь, книга."],
+["Почему и как",["questions","cause"],"Спроси «почему» и ответь с parce que.","Pourquoi est-ce que tu aimes la mer ? Parce que le paysage est beau.","Почему ты любишь море? Потому что пейзаж красивый."],
+["Причины и аргументы",["cause","links","opinion"],"Объясни, почему тебе важна одна идея.","Ce qui est important, c’est que le projet parle de la mémoire.","Важно то, что проект говорит о памяти."],
+["Описание сцены",["landscape","daylight","space","cinema"],"Опиши место, свет и одно действие, не переводя дословно.","La scène se passe au bord de la mer. Elle regarde au loin.","Сцена происходит на берегу моря. Она смотрит вдаль."],
+["Любовь и чувства",["love","inner"],"Скажи, что для тебя значит любовь.","Pour moi, l’amour est une force.","Для меня любовь — это сила."],
+["Память и воспоминания",["memory","love"],"Назови одно воспоминание и то, с чем оно связано.","Cette image évoque un souvenir.","Этот образ вызывает воспоминание."],
+["Свобода и одиночество",["inner","opinion"],"Скажи, что для тебя значит свобода или одиночество.","Je pense que la solitude ne signifie pas la tristesse.","Я думаю, что одиночество не означает грусть."],
+["Поэзия и образ",["poetry","memory"],"Опиши, что выражает взгляд, голос или молчание.","Le regard remplace les mots. Le silence dit beaucoup.","Взгляд заменяет слова. Молчание говорит о многом."],
+["Чувства персонажа",["love","inner","cinema"],"Расскажи двумя фразами о чувствах персонажа.","Elle aime sans condition. Elle cherche sa liberté.","Она любит без условий. Она ищет свободу."],
+["Противоречие",["links","poetry","inner"],"Вырази две противоположные мысли.","D’un côté, elle cherche la liberté. De l’autre, elle a peur.","С одной стороны, она ищет свободу. С другой — боится."],
+["Разговор о чувствах",["love","memory","opinion","questions"],"Объясни своё отношение к любви или памяти и задай вопрос.","Je pense que les souvenirs changent notre regard. Qu’est-ce que vous en pensez ?","Я думаю, что воспоминания меняют наше восприятие. Что вы об этом думаете?"],
+["Искусство и кино",["cinema","museum","poetry"],"Расскажи, какое искусство тебя интересует.","Je cherche une forme entre le théâtre et le cinéma.","Я ищу форму между театром и кино."],
+["Исследование и идеи",["research","context","opinion"],"Назови тему своего исследования.","Je m’intéresse à la culture, à la mémoire et aux images.","Меня интересуют культура, память и образы."],
+["Мой проект",["project","conversation"],"Представь идею своего творческого проекта.","Je souhaite vous présenter un projet. Je travaille sur l’univers de Cocteau.","Я хочу представить вам проект. Я работаю над миром Кокто."],
+["Персонажи и актриса",["cinema","poetry","conversation"],"Расскажи, как устроена идея с двумя персонажами.","Une actrice incarne deux personnages. Le projet repose sur ces deux personnages.","Одна актриса воплощает двух персонажей. Проект строится на этих двух персонажах."],
+["Почему это важно",["cause","opinion","conversation"],"Объясни, почему этот проект интересует тебя.","Ce qui m’intéresse, c’est la mémoire et les émotions.","Меня интересуют память и эмоции."],
+["Диалог и встреча",["project","questions","conversation"],"Предложи встречу и спроси мнение собеседника.","Je propose une rencontre. Qu’est-ce que vous pensez de cette idée ?","Я предлагаю встречу. Что вы думаете об этой идее?"],
+["Если не хватает слов",["conversation","questions","smallwords"],"Попроси говорить медленнее и вырази то, что поняла.","Je comprends l’idée. Est-ce que vous pouvez parler plus lentement ?","Я понимаю идею. Вы можете говорить медленнее?"],
+["Репетиция разговора",["conversation","project","opinion","questions"],"Представь проект, назови его тему и задай вопрос. Попробуй без подсказки.","Je travaille sur l’univers de Cocteau. Ce qui m’intéresse, c’est la mémoire. Est-ce que ce projet vous intéresse ?","Я работаю над миром Кокто. Меня интересует память. Вас интересует этот проект?"],
+["Мой французский монолог",["conversation","love","memory","landscape","opinion","project"],"Расскажи о себе и проекте 45–60 секунд: кто ты, что тебя волнует, где происходит действие и чего ты хочешь. Затем задай вопрос.","Je travaille sur un projet entre le théâtre et le cinéma. Le projet parle de l’amour et de la mémoire. La scène se passe au bord de la mer. Je souhaite connaître votre avis.","Я работаю над проектом между театром и кино. Проект о любви и памяти. Сцена происходит на берегу моря. Я хочу узнать ваше мнение."]
+];
+const DAILY_PRON=[
+"жэ травай даⁿ лэ домэн дэ ля кюльтюр жэм лэ синэма",
+"жэ травай сюр эⁿ прожэ жэ шэрш юн иде",
+"жэ паⁿс кэ сэ фильм эт эⁿтэрэсаⁿ",
+"иль мэ саⁿбль кэ ля либэртэ эт эⁿпортаⁿт",
+"жэм лэ тэатр мэ жэ прэфэр лэ синэма",
+"эс кэ вуз эмэ лэ синэма",
+"жэ паⁿс кэ сэ прожэ эт эⁿпортаⁿ кэс кэ вуз аⁿ паⁿсэ",
+"жэ рэгард ля мэр о луэⁿ жэ вуа ле моⁿтань",
+"лэ солэй сэ лэв ля мэр э кальм",
+"ля мэзоⁿ э прэ дэ ля мэр",
+"юн фэнэтр юн порт эⁿ ливр",
+"пуркуа эс кэ тю эм ля мэр парс кэ лэ пэизаж э бо",
+"сэ ки эт эⁿпортаⁿ сэ кэ лэ прожэ парль дэ ля мэмуар",
+"ля сэн сэ пас о бор дэ ля мэр эль рэгард о луэⁿ",
+"пур муа ламур эт юн форс",
+"сэт имаж эвок эⁿ сувэнир",
+"жэ паⁿс кэ ля солитюд нэ синьифи па ля тристэс",
+"лэ рэгар раⁿплас ле мо лэ силаⁿс ди боку",
+"эль эм саⁿ коⁿдисьоⁿ эль шэрш са либэртэ",
+"дэⁿ котэ эль шэрш ля либэртэ дэ лотр эль а пёр",
+"жэ паⁿс кэ ле сувэнир шаⁿж нотр рэгар кэс кэ вуз аⁿ паⁿсэ",
+"жэ шэрш юн форм аⁿтр лэ тэатр э лэ синэма",
+"жэ мэⁿтэрэс а ля кюльтюр а ля мэмуар э о зимаж",
+"жэ суэт ву прэзаⁿтэ эⁿ прожэ жэ травай сюр люнивэр дэ кокто",
+"юн актрис эⁿкарн дё пэрсонаж лэ прожэ рэпоз сюр сэ дё пэрсонаж",
+"сэ ки мэⁿтэрэс сэ ля мэмуар э ле зэмосьоⁿ",
+"жэ пропоз юн раⁿкоⁿтр кэс кэ ву паⁿсэ дэ сэт иде",
+"жэ коⁿпраⁿ лидэ эс кэ ву пувэ парлэ плю лаⁿтэмаⁿ",
+"жэ травай сюр люнивэр дэ кокто сэ ки мэⁿтэрэс сэ ля мэмуар эс кэ сэ прожэ вуз эⁿтэрэс",
+"жэ травай сюр эⁿ прожэ аⁿтр лэ тэатр э лэ синэма лэ прожэ парль дэ ламур э дэ ля мэмуар ля сэн сэ пас о бор дэ ля мэр жэ суэт конэтр вотр ави"
+];
