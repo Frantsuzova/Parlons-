@@ -44,3 +44,30 @@ html{scroll-padding-top:95px;scroll-padding-bottom:100px}
 .daily-overview h2{margin-bottom:12px}.daily-week{margin-bottom:24px}.daily-week h2{font-size:23px}.daily-week>p{font-size:13px;margin:4px 0 10px}.daily-list{display:grid;gap:8px}.daily-row{display:flex;align-items:center;gap:10px;min-height:56px;padding:11px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink)}.daily-row b{flex:1;font-size:14px}.daily-row span:last-child{font-size:12px;color:var(--muted)}.daily-num{background:#edf3ff;color:#244a97;border-radius:10px;min-width:34px;height:34px;display:grid;place-items:center;font-weight:750;font-size:14px}.daily-row.current{border:2px solid #244a97;background:#f3f6fc}.daily-row:disabled{opacity:.55}.daily-row.current span:last-child{color:#244a97;font-weight:700}
 @media(min-width:650px){.direction-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.direction-card{align-items:flex-start;gap:7px}.mode-launch{min-height:185px}}
 @media(max-width:370px){.direction-card{padding:10px}.direction-card b{font-size:14px}.mode-launch{padding:10px}.mode-launch h3{font-size:15px}.mode-start{font-size:12px}}
+
+/* V9 — two passes; compact feedback, explicit context and present form */
+.round-label{font-size:.73rem;font-weight:800;letter-spacing:.08em;color:#a52a3c;margin:12px 0 7px}
+.recall-form,.context-example{border-top:1px solid #d5e0dc;padding:12px 0 4px;margin-top:12px}
+.recall-form small,.context-example small{font-size:.68rem;letter-spacing:.07em;color:#4e647d;font-weight:800}
+.recall-form p,.context-example p{margin:5px 0;line-height:1.45}
+.context-example p[lang=fr]{font-size:1.13rem;color:#17335a}
+.compact-audio{font-size:.85rem;padding:8px 12px}
+.contrast{margin:10px 0;color:#17335a;font-size:.88rem}
+.choice-confirm{float:right;color:#244a97;font-weight:800}
+.lesson-body .bottom-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 max(12px,env(safe-area-inset-bottom));z-index:3}
+@media(max-width:600px){.lesson-body .topbar{position:static}.lesson-body .lesson{padding-bottom:10px}.lesson-body .feedback{padding:16px}.lesson-body .feedback .feedback-pair{margin:8px 0}.lesson-body .exercise{padding:16px}.lesson-body .lesson h1{font-size:1.55rem}.lesson-body .exercise h2{font-size:1.55rem}}
+.metro-feature{margin-top:12px}
+.metro-launch{margin:0 0 14px}
+.smalltalk-list{display:grid;gap:12px}
+.metro-dialog{width:100%;display:flex;align-items:center;text-align:left;gap:12px;min-height:110px}
+.metro-dialog>div{flex:1}
+.dialog-panel{border:1px solid #d6deea;border-radius:18px;padding:12px 15px;margin:12px 0;background:#f8faff;text-align:left}
+.dialog-speaker{font-size:.68rem;font-weight:800;letter-spacing:.08em;color:#526682;margin:7px 0}
+.dialog-other,.dialog-you{font-size:1.04rem;line-height:1.4;margin:8px 0;padding:10px 12px;border-radius:13px;max-width:95%;overflow-wrap:break-word}
+.dialog-other{background:#e8edf7;border-bottom-left-radius:3px}
+.dialog-you{background:#fff;border:1px solid #dce5f0;color:#254a90;margin-left:auto;border-bottom-right-radius:3px}
+.dialog-you small{display:block;color:#54617a;margin-top:5px}
+.dialog-translation,.dialog-history{font-size:.83rem;color:#526682}
+.dialog-history{padding-bottom:8px}
+.dialog-review h2{font-size:1.2rem}
+.feedback .recall-form p b,.feedback .context-example p b{display:inline}
